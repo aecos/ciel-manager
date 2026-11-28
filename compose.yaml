@@ -1,0 +1,12 @@
+services:
+  ciel:
+    build: .
+    ports: ["8080:80"]
+    environment:
+      CIEL_ADMIN_HASH: ${CIEL_ADMIN_HASH:?Configurer CIEL_ADMIN_HASH}
+      CIEL_SECURE_COOKIE: ${CIEL_SECURE_COOKIE:-0}
+      CIEL_GITHUB_REPO: ${CIEL_GITHUB_REPO:-}
+    volumes:
+      - ciel_data:/data
+volumes:
+  ciel_data:
