@@ -1,0 +1,26 @@
+{
+  "manifest": {
+    "id": "adressage-ipv4",
+    "version": "1.0.0",
+    "title": "Adressage IPv4",
+    "description": "Comprendre les adresses IP, le masque et les commandes de diagnostic.",
+    "category": "Réseaux",
+    "level": "Seconde",
+    "status": "published",
+    "fiches": [
+      {
+        "id": "adresse",
+        "title": "Comprendre une adresse IPv4"
+      },
+      {
+        "id": "diagnostic",
+        "title": "Vérifier sa configuration IP"
+      }
+    ]
+  },
+  "files": {
+    "fiches/adresse.md": "# Objectifs pédagogiques\n- Identifier une adresse IPv4.\n- Distinguer la partie réseau et la partie hôte dans un exemple /24.\n\n# Les notions essentielles\nUne adresse IPv4 comporte **32 bits**, répartis en quatre octets. Chaque octet est compris entre 0 et 255.\n\n![Exemple d’adresse IPv4 et de masque /24](images/ipv4.svg)\n\n| Élément | Exemple |\n| --- | --- |\n| Adresse IP | 192.168.1.10 |\n| Masque | 255.255.255.0 |\n| Réseau | 192.168.1.0 |\n| Broadcast | 192.168.1.255 |\n\n> À retenir : la séparation réseau/hôte dépend du masque. Elle ne se situe pas toujours entre le troisième et le quatrième octet.\n",
+    "fiches/diagnostic.md": "# Objectif\nAfficher la configuration réseau et tester la connectivité dans un environnement de TP autorisé.\n\n# Windows\n```powershell\nipconfig /all\nping 192.168.1.1\n```\n# Linux\n```bash\nip addr\nip route\nping -c 4 192.168.1.1\n```\n# Méthode de diagnostic\n1. Vérifier l’état du lien réseau.\n2. Vérifier l’adresse et le masque.\n3. Tester la passerelle si elle existe.\n4. Examiner la configuration DNS si nécessaire.\n\n> Une absence de réponse au ping ne prouve pas à elle seule que l’équipement est hors ligne : le trafic ICMP peut être filtré.\n",
+    "images/ipv4.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 150\"><rect width=\"640\" height=\"150\" rx=\"10\" fill=\"#f0f7fa\"/><g font-family=\"sans-serif\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"bold\"><rect x=\"20\" y=\"20\" width=\"140\" height=\"60\" rx=\"8\" fill=\"#087e94\"/><rect x=\"173\" y=\"20\" width=\"140\" height=\"60\" rx=\"8\" fill=\"#087e94\"/><rect x=\"326\" y=\"20\" width=\"140\" height=\"60\" rx=\"8\" fill=\"#087e94\"/><rect x=\"479\" y=\"20\" width=\"140\" height=\"60\" rx=\"8\" fill=\"#08784f\"/><g fill=\"white\"><text x=\"90\" y=\"58\">192</text><text x=\"243\" y=\"58\">168</text><text x=\"396\" y=\"58\">1</text><text x=\"549\" y=\"58\">10</text></g><g fill=\"#142238\" font-size=\"15\"><text x=\"243\" y=\"115\">Partie réseau (24 bits)</text><text x=\"549\" y=\"115\">Hôte (8 bits)</text></g></g></svg>"
+  }
+}

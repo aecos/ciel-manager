@@ -1,0 +1,20 @@
+{
+  "manifest": {
+    "id": "loi-ohm",
+    "version": "1.0.0",
+    "title": "La loi d’Ohm",
+    "description": "Relier la tension, le courant et la résistance dans un circuit simple.",
+    "category": "Électronique",
+    "level": "Seconde",
+    "status": "published",
+    "fiches": [
+      {
+        "id": "formule",
+        "title": "Calculer une tension ou un courant"
+      }
+    ]
+  },
+  "files": {
+    "fiches/formule.md": "# Objectifs\n- Connaître les trois grandeurs électriques.\n- Utiliser la relation U = R × I.\n\n| Grandeur | Symbole | Unité |\n| --- | --- | --- |\n| Tension | U | Volt (V) |\n| Intensité | I | Ampère (A) |\n| Résistance | R | Ohm (Ω) |\n\n# Formules\n- **U = R × I**\n- I = U / R\n- R = U / I\n\n# Exemple\nUne résistance de 1 kΩ est soumise à 5 V. Le courant vaut 5 / 1000 = 0,005 A, soit 5 mA.\n\n> Réaliser les manipulations sur une alimentation basse tension adaptée au TP.\n"
+  }
+}

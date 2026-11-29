@@ -1,0 +1,20 @@
+{
+  "manifest": {
+    "id": "commandes-linux",
+    "version": "1.0.0",
+    "title": "Les commandes Linux",
+    "description": "Se repérer dans le terminal et manipuler des fichiers.",
+    "category": "Systèmes",
+    "level": "Première",
+    "status": "published",
+    "fiches": [
+      {
+        "id": "terminal",
+        "title": "Naviguer dans le système de fichiers"
+      }
+    ]
+  },
+  "files": {
+    "fiches/terminal.md": "# Objectif\nUtiliser les commandes de base dans un répertoire de travail.\n\n| Commande | Rôle |\n| --- | --- |\n| pwd | Afficher le répertoire courant |\n| ls -la | Lister les fichiers, y compris cachés |\n| cd | Changer de répertoire |\n| mkdir | Créer un dossier |\n| cp | Copier un fichier |\n\n# Mise en pratique\n```bash\nmkdir -p ~/tp-ciel\ncd ~/tp-ciel\npwd\necho \"Bonjour CIEL\" > exemple.txt\ncat exemple.txt\nls -la\n```\n> Vérifier le répertoire courant avant toute modification de fichiers. Ne pas utiliser sudo sans nécessité.\n"
+  }
+}

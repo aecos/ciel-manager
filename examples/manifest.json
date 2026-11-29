@@ -1,0 +1,15 @@
+{
+  "id": "dhcp-demonstration",
+  "version": "1.0.0",
+  "title": "Découvrir DHCP",
+  "description": "Pack de démonstration pour tester l’import.",
+  "category": "Réseaux",
+  "level": "Première",
+  "status": "draft",
+  "fiches": [
+    {
+      "id": "dora",
+      "title": "Le fonctionnement de DHCP"
+    }
+  ]
+}
