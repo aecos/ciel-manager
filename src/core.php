@@ -41,7 +41,7 @@ function packEntries(array $r): array {return ['manifest.json'=>jsonStr($r['mani
 function sendZip(array $entries,string $name): never {if(!class_exists('ZipArchive'))fail('Extension ZIP PHP indisponible.');$tmp=tempnam(sys_get_temp_dir(),'ciel-');$z=new ZipArchive();try{if($z->open($tmp,ZipArchive::OVERWRITE)!==true)fail('Export impossible.');foreach($entries as $p=>$s)if(!$z->addFromString($p,$s))fail('Export impossible.');if(!$z->close())fail('Export impossible.');header('Content-Type: application/zip');header('Content-Disposition: attachment; filename="'.$name.'"');header('Content-Length: '.filesize($tmp));readfile($tmp);}finally{unlink($tmp);}exit;}
 function url(array $q=[]): string{return '?'.http_build_query($q);}
 function redirect(array $q=[]): never {header('Location: '.url($q),true,303);exit;}
-function auth(): bool{return ($_SESSION['admin']??false)===true;}
+function auth(): bool{return in_array(identity()['role']??'', ['admin','editor'],true);}
 function csrf(): string{return $_SESSION['csrf']??=bin2hex(random_bytes(32));}
 function token(): string{return '<input type="hidden" name="csrf" value="'.e(csrf()).'">';}
 function checkCsrf(): void {if(!is_string($_POST['csrf']??null)||!hash_equals(csrf(),$_POST['csrf']))fail('Session expirée. Recharge la page.');}
