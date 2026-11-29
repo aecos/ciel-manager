@@ -21,3 +21,30 @@ function manageUser(string $name,string $role,string $password,bool $active,bool
  locked(function()use($name,$role,$password,$active,$delete,$create){$all=users();$old=$all[$name]??null;if($create&&$old)fail('Identifiant déjà utilisé.');if(!$create&&!$old)fail('Compte absent.');if($delete){unset($all[$name]);}else{if(!$old||$password!==''){if(strlen($password)<12||strlen($password)>72)fail('Mot de passe : 12 à 72 octets.');$hash=password_hash($password,PASSWORD_DEFAULT);}else $hash=$old['hash'];$all[$name]=['role'=>$role,'active'=>$active,'hash'=>$hash,'revision'=>bin2hex(random_bytes(16))];}atomic(root().'/users.json',jsonStr($all));});
 }
 function isAdmin(): bool {return (identity()['role']??'')==='admin';}
+
+function needsAdminSetup(): bool {return !is_file(root().'/admin-password.json');}
+function setInitialAdminPassword(string $old,string $password,string $confirm): void {
+ locked(function()use($old,$password,$confirm){
+ if(!needsAdminSetup())fail('Compte déjà initialisé.');
+ $legacy=legacyAdminHash();
+ if($legacy!==''&&(!password_verify($old,$legacy)|| (identity()['name']??'')!=='admin'))fail('Connecte-toi avec le compte administrateur existant.');
+ if($legacy===''&&users())fail('Initialisation interdite : des comptes existent déjà.');
+ validateNewPassword($password,$confirm);
+ atomic(root().'/admin-password.json',jsonStr(['hash'=>password_hash($password,PASSWORD_DEFAULT)]));
+ });
+}
+function validateNewPassword(string $password,string $confirm): void {
+ if($password!==$confirm)fail('Les mots de passe ne correspondent pas.');
+ if(strlen($password)<12||strlen($password)>72)fail('Mot de passe : 12 à 72 octets.');
+}
+function changeOwnPassword(string $old,string $password,string $confirm): void {
+ locked(function()use($old,$password,$confirm){
+ $who=identity();if(!$who)fail('Authentification requise.');
+ $name=$who['name'];$all=users();$hash=$name==='admin'?adminHash():$all[$name]['hash'];
+ if(!password_verify($old,$hash))fail('Mot de passe actuel incorrect.');
+ validateNewPassword($password,$confirm);
+ $new=password_hash($password,PASSWORD_DEFAULT);
+ if($name==='admin'){atomic(root().'/admin-password.json',jsonStr(['hash'=>$new]));}
+ else{$all[$name]['hash']=$new;$all[$name]['revision']=bin2hex(random_bytes(16));atomic(root().'/users.json',jsonStr($all));}
+ });
+}

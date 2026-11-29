@@ -1,3 +1,5 @@
+> v0.1.2 : sur une installation neuve sans CIEL_ADMIN_HASH, ouvrir le site sur un réseau privé pour créer le mot de passe admin avant toute exposition. Pour une migration avec un hash existant, se connecter avec l’ancien mot de passe puis choisir le nouveau. Le hash persistant /data/admin-password.json prévaut ensuite sur la configuration Docker. Sauvegarder le volume complet. Mon compte permet de changer son mot de passe.
+
 > Version 0.1.1 : consulter UPDATE-0.1.1.md pour la migration et les nouveaux comptes. Les descriptions historiques de l’accès public ci-dessous ne s’appliquent plus.
 
 # CIEL Manager — v0.1.0

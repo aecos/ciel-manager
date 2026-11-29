@@ -46,5 +46,6 @@ function csrf(): string{return $_SESSION['csrf']??=bin2hex(random_bytes(32));}
 function token(): string{return '<input type="hidden" name="csrf" value="'.e(csrf()).'">';}
 function checkCsrf(): void {if(!is_string($_POST['csrf']??null)||!hash_equals(csrf(),$_POST['csrf']))fail('Session expirée. Recharge la page.');}
 function flash(string $s): void {$_SESSION['flash']=$s;}
-function adminHash(): string {$p=getenv('CIEL_ADMIN_HASH_FILE');return trim($p?(string)@file_get_contents($p):(getenv('CIEL_ADMIN_HASH')?:''));}
+function adminHash(): string {if(is_file(root().'/admin-password.json'))return (string)(jsonRead(root().'/admin-password.json')['hash']??'');return legacyAdminHash();}
+function legacyAdminHash(): string {$p=getenv('CIEL_ADMIN_HASH_FILE');return trim($p?(string)@file_get_contents($p):(getenv('CIEL_ADMIN_HASH')?:''));}
 function latestRelease(): ?array {$repo=getenv('CIEL_GITHUB_REPO')?:'';if(!preg_match('/\A[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+\z/D',$repo))return null;$ctx=stream_context_create(['http'=>['timeout'=>3,'header'=>"User-Agent: CIEL-Manager\r\nAccept: application/vnd.github+json\r\n",'follow_location'=>0]]);$s=@file_get_contents('https://api.github.com/repos/'.$repo.'/releases/latest',false,$ctx,0,200000);if(!$s)return null;$r=json_decode($s,true);$v=ltrim($r['tag_name']??'','v');return versionOK($v)?['version'=>$v,'url'=>'https://github.com/'.$repo.'/releases/latest']:null;}
