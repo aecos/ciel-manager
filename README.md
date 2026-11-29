@@ -1,3 +1,5 @@
+> Version 0.1.1 : consulter UPDATE-0.1.1.md pour la migration et les nouveaux comptes. Les descriptions historiques de l’accès public ci-dessous ne s’appliquent plus.
+
 # CIEL Manager — v0.1.0
 
 Plateforme publique de fiches réflexes Bac Pro CIEL, administration privée, PHP 8.3 + Apache, sans base de données externe. Les données sont dans `/data`, jamais dans le répertoire web. Trois cours (quatre fiches) de démonstration sont initialisés au premier démarrage seulement.
