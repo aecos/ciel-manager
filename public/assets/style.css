@@ -4,3 +4,21 @@
 .shell.guest{display:block}.shell.guest main{max-width:650px;margin:0 auto}.shell.guest .login{margin:3rem auto}
 
 .lab-panel{padding:12px}.lab-preview{margin:0}.lab-preview img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}.lab-preview figcaption{font-size:12px;margin:10px 0 0}
+
+/* Domain colours: accessible text in both themes. */
+.category-systems{--category-color:#1d4ed8}
+.category-network{--category-color:#047857}
+.category-electronics{--category-color:#c2410c}
+.category-cyber{--category-color:#b91c1c}
+.category-programming{--category-color:#7e22ce}
+.category-telecom{--category-color:#0e7490}
+.category-other{--category-color:#475569}
+html[data-theme=dark] .category-systems{--category-color:#93b4ff}
+html[data-theme=dark] .category-network{--category-color:#6ee7b7}
+html[data-theme=dark] .category-electronics{--category-color:#fdba74}
+html[data-theme=dark] .category-cyber{--category-color:#fca5a5}
+html[data-theme=dark] .category-programming{--category-color:#d8b4fe}
+html[data-theme=dark] .category-telecom{--category-color:#67e8f9}
+html[data-theme=dark] .category-other{--category-color:#cbd5e1}
+.category-label,.sidebar a.category-label,.sidebar a.category-label:hover,.course-card .eyebrow,.course-card h3{color:var(--category-color,var(--text))}
+.sidebar a.category-label:hover{box-shadow:inset 3px 0 var(--category-color)}
