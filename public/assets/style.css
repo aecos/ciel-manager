@@ -2,3 +2,5 @@
 .mobile-admin{display:none}@media(max-width:720px){.mobile-admin{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}.mobile-admin a{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12px}.mobile-admin a.active{border-color:var(--accent)}}
 
 .shell.guest{display:block}.shell.guest main{max-width:650px;margin:0 auto}.shell.guest .login{margin:3rem auto}
+
+.lab-panel{padding:12px}.lab-frame{display:block;width:100%;height:75vh;min-height:420px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}.lab-panel p{margin:12px 0 0}
