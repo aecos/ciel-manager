@@ -1,3 +1,5 @@
+> v0.1.3 : Administration → Utilisateurs affiche les 10 dernières connexions réussies de chaque compte, admin inclus. Les journaux sont conservés dans /data/login-history, supprimés avec le compte et accessibles aux administrateurs uniquement. Les IP sont celles de REMOTE_ADDR (proxy éventuel), les heures sont affichées en Europe/Paris. Aucun historique antérieur à la mise à jour. Informer les utilisateurs de cette journalisation et définir une durée de conservation adaptée.
+
 > v0.1.2 : sur une installation neuve sans CIEL_ADMIN_HASH, ouvrir le site sur un réseau privé pour créer le mot de passe admin avant toute exposition. Pour une migration avec un hash existant, se connecter avec l’ancien mot de passe puis choisir le nouveau. Le hash persistant /data/admin-password.json prévaut ensuite sur la configuration Docker. Sauvegarder le volume complet. Mon compte permet de changer son mot de passe.
 
 > Version 0.1.1 : consulter UPDATE-0.1.1.md pour la migration et les nouveaux comptes. Les descriptions historiques de l’accès public ci-dessous ne s’appliquent plus.
