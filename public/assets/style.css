@@ -3,4 +3,4 @@
 
 .shell.guest{display:block}.shell.guest main{max-width:650px;margin:0 auto}.shell.guest .login{margin:3rem auto}
 
-.lab-panel{padding:12px}.lab-frame{display:block;width:100%;height:75vh;min-height:420px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}.lab-panel p{margin:12px 0 0}
+.lab-panel{padding:12px}.lab-preview{margin:0}.lab-preview img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}.lab-preview figcaption{font-size:12px;margin:10px 0 0}

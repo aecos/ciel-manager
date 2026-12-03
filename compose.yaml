@@ -6,7 +6,6 @@ services:
       CIEL_ADMIN_HASH: ${CIEL_ADMIN_HASH:?Configurer CIEL_ADMIN_HASH}
       CIEL_SECURE_COOKIE: ${CIEL_SECURE_COOKIE:-0}
       CIEL_VELXIO_URL: ${CIEL_VELXIO_URL:-}
-      CIEL_VELXIO_EMBED: ${CIEL_VELXIO_EMBED:-0}
       CIEL_GITHUB_REPO: ${CIEL_GITHUB_REPO:-}
     volumes:
       - ciel_data:/data

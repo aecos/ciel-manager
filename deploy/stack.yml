@@ -6,7 +6,6 @@ services:
       CIEL_ADMIN_HASH_FILE: /run/secrets/ciel_admin_hash
       CIEL_SECURE_COOKIE: '1'
       CIEL_VELXIO_URL: ${CIEL_VELXIO_URL:-}
-      CIEL_VELXIO_EMBED: ${CIEL_VELXIO_EMBED:-0}
       CIEL_GITHUB_REPO: ${CIEL_GITHUB_REPO:-}
     secrets: [ciel_admin_hash]
     ports:
