@@ -1,3 +1,5 @@
+> v0.1.7 : seules les catégories sont colorées ; les titres des cours et fiches retrouvent leur couleur d’origine.
+
 > v0.1.6 : couleurs automatiques des domaines dans le catalogue, les titres des cours et fiches, le menu latéral et le tableau de bord. Palette adaptée aux thèmes clair et sombre ; catégories inconnues en gris. Aucun changement de données.
 
 > v0.1.5 : Administration → Utilisateurs affiche les 10 dernières connexions réussies de chaque compte, admin inclus. Les journaux sont conservés dans /data/login-history, supprimés avec le compte et accessibles aux administrateurs uniquement. Les IP sont celles de REMOTE_ADDR (proxy éventuel), les heures sont affichées en Europe/Paris. Aucun historique antérieur à la mise à jour. Informer les utilisateurs de cette journalisation et définir une durée de conservation adaptée.

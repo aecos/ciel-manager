@@ -20,5 +20,5 @@ html[data-theme=dark] .category-cyber{--category-color:#fca5a5}
 html[data-theme=dark] .category-programming{--category-color:#d8b4fe}
 html[data-theme=dark] .category-telecom{--category-color:#67e8f9}
 html[data-theme=dark] .category-other{--category-color:#cbd5e1}
-.category-label,.sidebar a.category-label,.sidebar a.category-label:hover,.course-card .eyebrow,.course-card h3{color:var(--category-color,var(--text))}
+.category-label,.sidebar a.category-label,.sidebar a.category-label:hover,.course-card .eyebrow{color:var(--category-color,var(--text))}
 .sidebar a.category-label:hover{box-shadow:inset 3px 0 var(--category-color)}
